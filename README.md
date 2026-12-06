@@ -4,7 +4,21 @@
 
 源码版本 **1.0.8（构建 9）**，守护引擎 **1.0.3**。支持 macOS 14 及以上。默认构建同时包含 Apple 芯片和 Intel 两种架构。
 
-## 在另一台 Mac 上使用
+## 在另一台 Mac 上安装
+
+从 [GitHub Releases](https://github.com/Benson-wang990/EnvGuard/releases) 下载 `EnvGuard-1.0.8-macOS-universal.dmg`。Apple 芯片和 Intel Mac 使用同一份镜像。双击 DMG，把「环境通」拖入旁边的「Applications」，然后推出磁盘镜像。
+
+首次启动前，先在 Clash Verge Rev 中导入自己的订阅，启用规则模式与 TUN，并保存正在运行的 AI 工作。守护使用 Apple 命令行工具提供的 Python 3。新机在终端运行 `/usr/bin/python3 --version`，如果系统提示安装开发者工具，请完成安装后继续。
+
+在终端运行下列预检。看到「四站分流已核实」后，从「应用程序」打开环境通，在「AI 保护」里确认首次出口基准。固定体检线路或设置自启时，同一条命令的最后一个参数可以换为 `diagnostics on` 或 `autostart on`。
+
+```bash
+/Applications/环境通.app/Contents/Resources/envguard doctor
+```
+
+本版采用本地临时签名，未经过 Apple 公证。可将 Release 中的 `.dmg.sha256` 与 DMG 下载到同一目录，运行 `shasum -a 256 -c EnvGuard-1.0.8-macOS-universal.dmg.sha256` 核对下载内容。有关首次打开时的系统提示，请参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。
+
+## 从源码构建或升级
 
 1. 安装 Xcode 命令行工具，可在终端运行 `xcode-select --install`。项目使用系统的 Swift、Python 3、Ruby 和 macOS 框架，无需安装第三方 Python 包。
 2. 安装 Clash Verge Rev，导入自己的订阅，选择**规则模式**并开启 **TUN**。将 Claude 的三个站点分配给同一个手动选择组，组内选中实际代理节点。OpenAI 的路径也要能确定到具体节点。需要现成规则时，可使用下方的可选模板。

@@ -35,6 +35,8 @@ cp Resources/AppIcon.icns "$bundle/Contents/Resources/"
 for part in monitor guard_targets process_identity guard_handoff update_app watchdog diagnostic_proxy; do
   install -m 644 "Resources/$part.py" "$bundle/Contents/Resources/$part.py"
 done
+# 拖入应用程序文件夹时，用户也能从应用包内运行管理命令。
+install -m 755 envguard.sh "$bundle/Contents/Resources/envguard"
 printf 'APPL????' > "$bundle/Contents/PkgInfo"
 /usr/bin/codesign --force --sign - "$bundle"
 /usr/bin/codesign --verify --deep --strict --all-architectures "$bundle"
