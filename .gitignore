@@ -1,0 +1,34 @@
+# 构建和开发工具的本地文件
+dist/
+.build/
+DerivedData/
+.swiftpm/
+__pycache__/
+*.py[cod]
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.app/
+*.dSYM/
+*.zip
+*.dmg
+
+# 订阅、凭据和本机采集数据
+.env
+.env.*
+*.p12
+*.pem
+*.key
+*.mobileprovision
+profiles/
+profiles.yaml
+clash-verge.yaml
+AIExitIPGuard/
+state*.json
+diagnostic-*.json
+*.log
+*.jsonl
+*.lock
+*.tmp
+*.bak*
+引擎同步备份-*/
